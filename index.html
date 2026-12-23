@@ -5,7 +5,6 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>Shehan Hiththatiyage || Personal Portfolio</title>
-    <meta name="robots" content="noindex, follow">
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- Favicon -->
@@ -19,6 +18,17 @@
     <link rel="stylesheet" href="assets/css/plugins/feature.css">
     <!-- Style css -->
     <link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* Experience cards */
+.exp-card{height:100%;display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:16px;background:var(--background-color-1);box-shadow:var(--shadow-1)}
+.exp-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.exp-head img{width:40px;height:40px}
+.exp-head img.nextjs{filter:invert(1)}
+.exp-head h5{margin:0}
+.exp-level{background:var(--color-primary);color:#fff;font-size:13px;line-height:1;padding:6px 12px;border-radius:20px;margin-bottom:14px}
+.exp-card p{font-size:15px;line-height:1.6;margin:0 0 18px}
+.exp-card small{margin-top:auto;align-self:flex-end;font-size:13px}
+</style>
 </head>
 
 <body class="template-color-1 spybody" data-spy="scroll" data-target=".navbar-example2" data-offset="70">
@@ -44,7 +54,7 @@
                         <!-- Start Mainmanu Nav -->
                         <ul class="primary-menu nav nav-pills">
                             <li class="nav-item"><a class="nav-link smoth-animation active" href="#home">Home</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#features">Features</a></li>
+                            <li class="nav-item"><a class="nav-link smoth-animation" href="#features">Experience</a></li>
                             <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Portfolio</a></li>
                             <li class="nav-item"><a class="nav-link smoth-animation" href="#resume">Resume</a></li>
                             <li class="nav-item"><a class="nav-link smoth-animation" href="#pricing">Pricing</a></li>
@@ -89,7 +99,7 @@
             <div class="content">
                 <ul class="primary-menu nav nav-pills">
                     <li class="nav-item"><a class="nav-link smoth-animation active" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link smoth-animation" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link smoth-animation" href="#features">Experience</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Portfolio</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation" href="#resume">Resume</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation" href="#pricing">Pricing</a></li>
@@ -146,8 +156,10 @@
                                         <span class="cd-words-wrapper">
                                                     <b class="is-visible">Full Stack Developer.</b>
                                                     <b class="is-hidden">UI/UX Designer.</b>
+                                                    <b class="is-hidden">DevOps Enthusiast.</b>
+                                                    <b class="is-hidden">Creative Video Editor.</b>
+                                                    <b class="is-hidden">Photo Editing Specialist.</b>
                                                     <b class="is-hidden">Professional Coder.</b>
-                                                    <b class="is-hidden">Front-End Developer.</b>
                                                 </span>
                                         </span>
                                         <!-- type headline end -->
@@ -155,9 +167,7 @@
                                     </h1>
 
                                     <div>
-                                        <p class="description">I am an experienced Front-End Developer and UI/UX Designer with Five years plus experience building and designing websites and web apps from scratch.
-                                            Html, CSS, Scss, Javascript, Angular, Next, Gatsby, Vue, and Laravel are the field of my expertise when it comes to building websites and web apps. I deal with servers as well.
-                                            I am flawless using Figma, Adobe XD, Illustrator, and Photoshop for the design. Photography is also one of the skills I use in my design.</p>
+                                        <p class="description">Experienced Full-Stack Developer with 6+ years of experience crafting modern web applications and scalable digital solutions. Specializing in end-to-end web development, server management, and DevOps practices, while blending technical expertise with creative skills in UI/UX design, Video editing, and Photo editing to transform ideas into seamless digital experiences.</p>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -201,131 +211,149 @@
         </div>
         <!-- End Slider Area -->
 
-        <!-- Start Service Area -->
+        <!-- Start Experience Area -->
         <div class="rn-service-area rn-section-gap section-separator" id="features">
             <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="section-title text-left" data-aos="fade-up" data-aos-duration="500" data-aos-delay="100" data-aos-once="true">
-                            <span class="subtitle">Features</span>
-                            <h2 class="title">What I Do</h2>
-                        </div>
-                    </div>
+                <div class="section-title text-left">
+                    <span class="subtitle">Skills</span>
+                    <h2 class="title">Experience</h2>
                 </div>
-                <div class="row row--25 mt_md--10 mt_sm--10">
-
-                    <!-- Start Single Service -->
-                    <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="100" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-service">
-                            <div class="inner">
-                                <div class="icon">
-                                    <i data-feather="layout"></i>
-                                </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="#">Front-End Development</a></h4>
-                                    <p class="description">I optimizie the user experience using HTML, JQuery, JavaScript and CSS to bring concepts to life.I Develop and maintain the user interface by following SEO best practices.                                        .</p>
-                                    <!-- <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a> -->
-                                </div>
-                            </div>
-                            <a class="over-link" href="#"></a>
+                <div class="row mt--20">
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="python" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/python/python-original.svg" alt=""><h5>Python</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Scripting, backend work and AI experiments</p>
+                            <small>6+ years • 100+ projects</small>
                         </div>
                     </div>
-                    <!-- End SIngle Service -->
-                    <!-- Start Single Service -->
-                    <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="300" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-service">
-                            <div class="inner">
-                                <div class="icon">
-                                    <i data-feather="grid"></i>
-                                </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="#">UI UX Design</a></h4>
-                                    <p class="description"> I'm a UX expert and i quickly understand and translate business objectives into user-centered designs that also accomplish business objectives.</p>
-                                    <!-- <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a> -->
-                                </div>
-                            </div>
-                            <a class="over-link" href="#"></a>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="javascript" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt=""><h5>JavaScript</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Interactive front ends and web apps</p>
+                            <small>6+ years • 60+ projects</small>
                         </div>
                     </div>
-                    <!-- End SIngle Service -->
-                    <!-- Start Single Service -->
-                    <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-service">
-                            <div class="inner">
-                                <div class="icon">
-                                    <i data-feather="aperture"></i>
-                                </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="#">Logo & Icon Design</a></h4>
-                                    <p class="description">I am specialized in all types of logo design and branding and can offer you a variety of design techniques to match your business. .</p>
-                                    <!-- <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a> -->
-                                </div>
-                            </div>
-                            <a class="over-link" href="#"></a>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="typescript" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/typescript/typescript-original.svg" alt=""><h5>TypeScript</h5></div>
+                            <span class="exp-level">Advanced</span>
+                            <p>Type-safe web applications</p>
+                            <small>2+ years • 60+ projects</small>
                         </div>
                     </div>
-                    <!-- End SIngle Service -->
-                    <!-- Start Single Service -->
-                    <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="100" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-service">
-                            <div class="inner">
-                                <div class="icon">
-                                    <i data-feather="twitch"></i>
-                                </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="#">Mobile App</a></h4>
-                                    <p class="description">There are many variations of passages of Lorem Ipsum
-                                        available, but the majority.
-                                    </p>
-                                    <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
-                                </div>
-                            </div>
-                            <a class="over-link" href="#"></a>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="react" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt=""><h5>React</h5></div>
+                            <span class="exp-level">Advanced</span>
+                            <p>Component-based user interfaces</p>
+                            <small>3+ years • 73+ projects</small>
                         </div>
                     </div>
-                    <!-- End SIngle Service -->
-                    <!-- Start Single Service -->
-                    <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="300" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-service">
-                            <div class="inner">
-                                <div class="icon">
-                                    <i data-feather="wifi"></i>
-                                </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="#">CEO Marketing</a></h4>
-                                    <p class="description">always free from repetition,
-                                        injected humour, or non-characteristic words etc.</p>
-                                    <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
-                                </div>
-                            </div>
-                            <a class="over-link" href="#"></a>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="nextjs" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nextjs/nextjs-original.svg" alt=""><h5>Next.js</h5></div>
+                            <span class="exp-level">Advanced</span>
+                            <p>React websites with server-side rendering</p>
+                            <small>3+ years • 20+ projects</small>
                         </div>
                     </div>
-                    <!-- End SIngle Service -->
-                    <!-- Start Single Service -->
-                    <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-sm-12 col-12 mt--50 mt_md--30 mt_sm--30">
-                        <div class="rn-service">
-                            <div class="inner">
-                                <div class="icon">
-                                    <i data-feather="slack"></i>
-                                </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="#">Personal Portfolio April</a></h4>
-                                    <p class="description"> It uses a dictionary of over 200 Latin words, combined with
-                                        a handful of model sentence.</p>
-                                    <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
-                                </div>
-                            </div>
-                            <a class="over-link" href="#"></a>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="vuejs" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/vuejs/vuejs-original.svg" alt=""><h5>Vue.js</h5></div>
+                            <span class="exp-level">Advanced</span>
+                            <p>Interactive front-end interfaces</p>
+                            <small>2+ years • 10+ projects</small>
                         </div>
                     </div>
-                    <!-- End SIngle Service -->
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="nodejs" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt=""><h5>Node.js</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Server-side development and APIs</p>
+                            <small>5+ years • 30+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="php" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/php/php-original.svg" alt=""><h5>PHP</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Server-side web development</p>
+                            <small>6+ years • 90+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="flutter" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/flutter/flutter-original.svg" alt=""><h5>Flutter</h5></div>
+                            <span class="exp-level">Intermediate</span>
+                            <p>Cross-platform mobile apps</p>
+                            <small>3+ years • 12+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="csharp" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/csharp/csharp-original.svg" alt=""><h5>C#</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Application development</p>
+                            <small>5+ years • 65+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="postgresql" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/postgresql/postgresql-original.svg" alt=""><h5>PostgreSQL</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Database design and queries</p>
+                            <small>2+ years • 20+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="figma" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/figma/figma-original.svg" alt=""><h5>Figma</h5></div>
+                            <span class="exp-level">Intermediate</span>
+                            <p>UI/UX design and prototypes</p>
+                            <small>3+ years • 25+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/java/java-original.svg" alt=""><h5>Java</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Enterprise applications and Android development</p>
+                            <small>4+ years • 28+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="mysql" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/mysql/mysql-original.svg" alt=""><h5>MySQL</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Relational database design, SQL queries and data management for web applications</p>
+                            <small>5+ years • 80+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="c" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/c/c-original.svg" alt=""><h5>C</h5></div>
+                            <span class="exp-level">Expert</span>
+                            <p>Procedural programming, memory management and data structures</p>
+                            <small>4+ years • 30+ projects</small>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mt--30">
+                        <div class="exp-card">
+                            <div class="exp-head"><img class="r" src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/r/r-original.svg" alt=""><h5>R</h5></div>
+                            <span class="exp-level">Intermediate</span>
+                            <p>Statistical analysis, data visualization and data processing</p>
+                            <small>1+ years • 8+ projects</small>
+                        </div>
+                    </div>
+                    
 
                 </div>
             </div>
         </div>
-        <!-- End Service Area  -->
-<!--=================================================================================================-->
+        <!-- End Experience Area -->
+
         <!-- Start Portfolio Area -->
         <div class="rn-portfolio-area rn-section-gap section-separator" id="portfolio">
             <div class="container">
@@ -489,7 +517,7 @@
                                                 280</span>
                                         </div>
                                     </div>
-                                    <h4 class="title"><a href="javascript:void(0)">Design for tecnology & services<i class="feather-arrow-up-right"></i></a></h4>
+                                    <h4 class="title"><a href="javascript:void(0)">Design for technology & services<i class="feather-arrow-up-right"></i></a></h4>
                                 </div>
                             </div>
                         </div>
@@ -515,7 +543,7 @@
                                                 690</span>
                                         </div>
                                     </div>
-                                    <h4 class="title"><a href="javascript:void(0)">App for tecnology & services<i class="feather-arrow-up-right"></i></a></h4>
+                                    <h4 class="title"><a href="javascript:void(0)">App for technology & services<i class="feather-arrow-up-right"></i></a></h4>
                                 </div>
                             </div>
                         </div>
@@ -525,6 +553,99 @@
             </div>
         </div>
         <!-- End portfolio Area -->
+
+        <!-- Start My Resume Area -->
+        <div class="rn-section-gap section-separator" id="resume">
+            <div class="container">
+                <div class="section-title text-left">
+                    <span class="subtitle">Education &amp; Skills</span>
+                    <h2 class="title">My Resume</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 mt--30">
+                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
+                            <h4 class="title">Education</h4>
+                            <p>University of Kelaniya</p>
+                            <ul class="liststyle p-0" style="list-style:none">
+                                    <li class="mb-3">• Computing and Technology undergraduate</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt--30">
+                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
+                            <h4 class="title">Projects</h4>
+                            <p>Selected work</p>
+                            <ul class="liststyle p-0" style="list-style:none">
+                                    <li class="mb-3">• EasyBux website portal: UI/UX design in Figma, built with Bootstrap 5, jQuery and JavaScript</li>
+                                    <li class="mb-3">• <a href="https://github.com/shehan-hiththatiyage/UniWallet" target="_blank">UniWallet (GitHub)</a></li>
+                                    <li class="mb-3">• Personal portfolio website</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt--30">
+                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
+                            <h4 class="title">Skills</h4>
+                            <p>Languages and tools</p>
+                            <ul class="liststyle p-0" style="list-style:none">
+                                    <li class="mb-3">• Python, C, C#, Go, PHP, Dart</li>
+                                    <li class="mb-3">• JavaScript, TypeScript, Node.js, Express</li>
+                                    <li class="mb-3">• React, Next.js, Vue, Svelte, Tailwind, Bootstrap</li>
+                                    <li class="mb-3">• Flutter</li>
+                                    <li class="mb-3">• MongoDB, MySQL, PostgreSQL, Redis</li>
+                                    <li class="mb-3">• Figma</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End My Resume Area -->
+
+        <!-- Start Pricing Area -->
+        <div class="rn-section-gap section-separator" id="pricing">
+            <div class="container">
+                <div class="section-title text-left">
+                    <span class="subtitle">Services</span>
+                    <h2 class="title">Pricing</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 mt--30">
+                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
+                            <h4 class="title">UI/UX Design</h4>
+                            <p>Price on request</p>
+                            <ul class="liststyle p-0" style="list-style:none">
+                                    <li class="mb-3">• Screen designs in Figma</li>
+                                    <li class="mb-3">• Website and app layouts</li>
+                            </ul>
+                            <a class="rn-btn" href="#contacts"><span>Get a Quote</span></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt--30">
+                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
+                            <h4 class="title">Landing Page</h4>
+                            <p>Price on request</p>
+                            <ul class="liststyle p-0" style="list-style:none">
+                                    <li class="mb-3">• One responsive page</li>
+                                    <li class="mb-3">• Contact section</li>
+                            </ul>
+                            <a class="rn-btn" href="#contacts"><span>Get a Quote</span></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt--30">
+                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
+                            <h4 class="title">Full Website</h4>
+                            <p>Price on request</p>
+                            <ul class="liststyle p-0" style="list-style:none">
+                                    <li class="mb-3">• Multiple responsive pages</li>
+                                    <li class="mb-3">• Front-end and back-end development</li>
+                            </ul>
+                            <a class="rn-btn" href="#contacts"><span>Get a Quote</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Pricing Area -->
 
         <!-- Start Contact section -->
         <div class="rn-contact-area rn-section-gap section-separator" id="contacts">
@@ -550,7 +671,7 @@
                             <div class="description">
                                 <p>I am available for freelance work. Connect with me via and call in to my account.
                                 </p>
-                                <span class="phone">Phone: <a href="#">+94741519522</a></span>
+                                <span class="phone">Phone: <a href="tel:+94743382541">+94743382541</a></span>
                                 <span class="mail">Email: <a href="shehanops@gmail.com">shehanops@gmail.com</a></span>
                             </div>
                             <div class="social-area">
@@ -567,7 +688,7 @@
                         <div class="contact-form-wrapper">
                             <div class="introduce">
 
-                                <form class="rnt-contact-form rwt-dynamic-form row" id="contact-form" method="POST" action="mail.php">
+                                <form class="rnt-contact-form row" id="contact-form">
 
                                     <div class="col-lg-6">
                                         <div class="form-group">
@@ -1140,7 +1261,7 @@
                             </a>
                         </div>
 
-                        <p class="description mt--30">© Shehan Hiththatiyage 2024. All rights reserved by <a target="_blank"></a></p>
+                        <p class="description mt--30">© Shehan Hiththatiyage 2024. All rights reserved. <a target="_blank"></a></p>
                     </div>
                 </div>
             </div>
@@ -1160,6 +1281,20 @@
     <script src="assets/js/vendor/particles.js"></script>
     <!-- main JS -->
     <script src="assets/js/main.js"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    if (!v('contact-name') || !v('contact-message')) {
+        var f = document.getElementById(v('contact-name') ? 'contact-message' : 'contact-name');
+        f.required = true; f.reportValidity(); return;
+    }
+    var text = 'Name: ' + v('contact-name') + '\nPhone: ' + v('contact-phone') +
+        '\nEmail: ' + v('contact-email') + '\nSubject: ' + v('subject') +
+        '\n\n' + v('contact-message');
+    window.open('https://wa.me/94743382541?text=' + encodeURIComponent(text), '_blank');
+});
+</script>
 </body>
 
 </html>
