@@ -29,6 +29,84 @@
 .exp-card p{font-size:15px;line-height:1.6;margin:0 0 18px}
 .exp-card small{margin-top:auto;align-self:flex-end;font-size:13px}
 </style>
+<style>
+/* Contact link list */
+.contact-links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:nowrap;gap:12px}
+.contact-links li{margin:0!important}
+.contact-links a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:6px;background:linear-gradient(145deg,#1e2024,#23272b);box-shadow:10px 10px 19px #1c1e22,-10px -10px 19px #262a2e;transition:transform .2s}
+.contact-links a:hover{transform:translateY(-4px)}
+.contact-links img{width:28px!important;height:28px!important;padding:0!important;background:none!important;box-shadow:none!important}
+.contact-links+*{margin-top:20px}
+</style>
+<style>
+/* Contact section */
+#contacts .contact-about-area,#contacts .contact-form-style-1{border:1px solid rgba(255,255,255,.06);border-radius:16px;transition:transform .35s,border-color .35s}
+#contacts .contact-about-area:hover,#contacts .contact-form-style-1:hover{transform:translateY(-6px);border-color:rgba(255,1,79,.45)}
+#contacts input,#contacts textarea{border-radius:10px;transition:box-shadow .25s}
+#contacts input:focus,#contacts textarea:focus{box-shadow:0 0 0 2px #ff014f,0 0 22px rgba(255,1,79,.25)}
+#contacts button{background:linear-gradient(90deg,#ff014f,#ff5c3d,#ff014f)!important;background-size:200% 100%!important;color:#fff!important;border-radius:10px;animation:shine 3s linear infinite}
+#contacts button:disabled{opacity:.7}
+#contacts .is-sending button{animation-duration:.8s}
+#form-note{margin-top:16px;text-align:center;animation:rise .4s ease}
+#contacts .reveal{opacity:0;translate:0 50px;transition:opacity .8s,translate .8s,transform .35s,border-color .35s}
+#contacts .reveal.show{opacity:1;translate:0 0}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#contacts *{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Education timeline and gallery */
+.edu-line{list-style:none;max-width:760px;margin:40px auto 0;padding:0 0 0 36px;position:relative}
+.edu-line::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:linear-gradient(#ff014f,#ff5c3d,transparent)}
+.edu-line li{position:relative;margin:0 0 30px;padding:24px 28px;border-radius:14px;background:var(--background-color-1);box-shadow:var(--shadow-1);transition:transform .3s}
+.edu-line li:hover{transform:translateX(8px)}
+.edu-line li::before{content:"";position:absolute;left:-36px;top:28px;width:19px;height:19px;border-radius:50%;background:#ff014f;box-shadow:0 0 0 6px rgba(255,1,79,.2)}
+.edu-line h5{margin:10px 0 4px}.edu-line h6,.edu-line p{margin:0 0 6px}
+.edu-year{display:inline-block;background:var(--color-primary);color:#fff;font-size:13px;padding:2px 12px;border-radius:20px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.gal-item{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#1a1d21;box-shadow:var(--shadow-1)}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal-item:hover img{transform:scale(1.08)}
+.gal-item span{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+</style>
+<style>
+/* Events gallery */
+.ev-wrap{position:relative;margin-top:30px}
+.ev-track{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:20px 4px}
+.ev-card{flex:0 0 calc((100% - 60px)/3);scroll-snap-align:start;margin:0;padding:22px;border-radius:10px;background:var(--background-color-1);box-shadow:var(--shadow-1)}
+.ev-card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.ev-meta{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:13px;text-transform:uppercase}
+.ev-meta span:first-child{color:#ff014f}
+.ev-card h4{margin:12px 0 0;font-size:22px}
+.ev-arrow{position:absolute;top:45%;z-index:2;width:52px;height:52px;border:0;border-radius:50%;background:#1e2024;color:#ff014f;font-size:22px;box-shadow:var(--shadow-1)}
+.ev-arrow.prev{left:-26px}.ev-arrow.next{right:-26px}
+.ev-dots{display:flex;justify-content:center;gap:14px;margin-top:24px}
+.ev-dots button{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:#16181c}
+.ev-dots button.on{background:#ff014f}
+@media(max-width:991px){.ev-card{flex-basis:calc((100% - 30px)/2)}}
+@media(max-width:600px){.ev-card{flex-basis:100%}.ev-arrow.prev{left:-8px}.ev-arrow.next{right:-8px}}
+</style>
+<style>
+/* Hero photo red gradient */
+.slider-style-1 .thumbnail .inner{position:relative}
+.slider-style-1 .thumbnail .inner img{display:block;width:100%;border-radius:16px}
+.slider-style-1 .thumbnail .inner::before{content:"";position:absolute;inset:0;z-index:1;border-radius:16px;pointer-events:none;background:linear-gradient(to top,rgba(255,1,79,.4) 0%,rgba(255,1,79,.12) 18%,transparent 38%)}
+.slider-style-1 .thumbnail .inner::after{display:none}
+.slider-style-1 .thumbnail .inner{border-radius:16px;animation:photoGlow 2.5s ease-in-out infinite alternate}
+@keyframes photoGlow{from{box-shadow:0 0 18px 0 rgba(255,1,79,.2)}to{box-shadow:0 0 34px 6px rgba(255,1,79,.55),0 0 70px 14px rgba(255,1,79,.2)}}
+</style>
+<style>
+/* Experience card hover */
+.exp-card{position:relative;overflow:hidden;border:1px solid transparent;transition:transform .35s,border-color .35s,box-shadow .35s}
+.exp-card::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-20deg);transition:left .7s;pointer-events:none}
+.exp-card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#ff014f,#ff7a45);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.exp-card .exp-head img{transition:transform .4s}
+.exp-card:hover{transform:translateY(-10px);border-color:rgba(255,1,79,.45);box-shadow:0 14px 34px rgba(255,1,79,.2)}
+.exp-card:hover::before{left:130%}
+.exp-card:hover::after{transform:scaleX(1)}
+.exp-card:hover .exp-head img{transform:scale(1.2) rotate(-8deg)}
+@media(prefers-reduced-motion:reduce){.exp-card,.exp-card *,.exp-card::before,.exp-card::after{transition:none!important}}
+</style>
 </head>
 
 <body class="template-color-1 spybody" data-spy="scroll" data-target=".navbar-example2" data-offset="70">
@@ -55,9 +133,9 @@
                         <ul class="primary-menu nav nav-pills">
                             <li class="nav-item"><a class="nav-link smoth-animation active" href="#home">Home</a></li>
                             <li class="nav-item"><a class="nav-link smoth-animation" href="#features">Experience</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Portfolio</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#resume">Resume</a></li>
-                            <li class="nav-item"><a class="nav-link smoth-animation" href="#pricing">Pricing</a></li>
+                            <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Projects</a></li>
+                            <li class="nav-item"><a class="nav-link smoth-animation" href="#resume">Education</a></li>
+<li class="nav-item"><a class="nav-link smoth-animation" href="#gallery">Events</a></li>
                             <li class="nav-item"><a class="nav-link smoth-animation" href="#contacts">Contact</a></li>
                         </ul>
                         <!-- End Mainmanu Nav -->
@@ -100,32 +178,21 @@
                 <ul class="primary-menu nav nav-pills">
                     <li class="nav-item"><a class="nav-link smoth-animation active" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation" href="#features">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link smoth-animation" href="#resume">Resume</a></li>
-                    <li class="nav-item"><a class="nav-link smoth-animation" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link smoth-animation" href="#portfolio">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link smoth-animation" href="#resume">Education</a></li>
+<li class="nav-item"><a class="nav-link smoth-animation" href="#gallery">Events</a></li>
                     <li class="nav-item"><a class="nav-link smoth-animation" href="#contacts">Contact</a></li>
                 </ul>
                 <!-- social sharea area -->
                 <div class="social-share-style-1 mt--40">
                     <span class="title">find with me</span>
-                    <ul class="social-share d-flex liststyle">
-                        <li class="facebook"><a href="https://www.facebook.com/ShehanHiththatiyage/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook">
-                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                                </svg></a>
-                        </li>
-                        <li class="instagram"><a href="https://www.instagram.com/_she.han_/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram">
-                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                </svg></a>
-                        </li>
-                        <li class="linkedin"><a href="https://www.linkedin.com/in/shehan-hiththatiyage/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin">
-                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                    <rect x="2" y="9" width="4" height="12"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg></a>
-                        </li>
-                    </ul>
+                    <ul class="contact-links liststyle">
+<li><a href="https://t.me/shehan_lk" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VGVsZWdyYW08L3RpdGxlPjxwYXRoIGZpbGw9IiMyNkE1RTQiIGQ9Ik0xMS45NDQgMEExMiAxMiAwIDAgMCAwIDEyYTEyIDEyIDAgMCAwIDEyIDEyIDEyIDEyIDAgMCAwIDEyLTEyQTEyIDEyIDAgMCAwIDEyIDBhMTIgMTIgMCAwIDAtLjA1NiAwem00Ljk2MiA3LjIyNGMuMS0uMDAyLjMyMS4wMjMuNDY1LjE0YS41MDYuNTA2IDAgMCAxIC4xNzEuMzI1Yy4wMTYuMDkzLjAzNi4zMDYuMDIuNDcyLS4xOCAxLjg5OC0uOTYyIDYuNTAyLTEuMzYgOC42MjctLjE2OC45LS40OTkgMS4yMDEtLjgyIDEuMjMtLjY5Ni4wNjUtMS4yMjUtLjQ2LTEuOS0uOTAyLTEuMDU2LS42OTMtMS42NTMtMS4xMjQtMi42NzgtMS44LTEuMTg1LS43OC0uNDE3LTEuMjEuMjU4LTEuOTEuMTc3LS4xODQgMy4yNDctMi45NzcgMy4zMDctMy4yMy4wMDctLjAzMi4wMTQtLjE1LS4wNTYtLjIxMnMtLjE3NC0uMDQxLS4yNDktLjAyNGMtLjEwNi4wMjQtMS43OTMgMS4xNC01LjA2MSAzLjM0NS0uNDguMzMtLjkxMy40OS0xLjMwMi40OC0uNDI4LS4wMDgtMS4yNTItLjI0MS0xLjg2NS0uNDQtLjc1Mi0uMjQ1LTEuMzQ5LS4zNzQtMS4yOTctLjc4OS4wMjctLjIxNi4zMjUtLjQzNy44OTMtLjY2MyAzLjQ5OC0xLjUyNCA1LjgzLTIuNTI5IDYuOTk4LTMuMDE0IDMuMzMyLTEuMzg2IDQuMDI1LTEuNjI3IDQuNDc2LTEuNjM1eiIvPjwvc3ZnPg==" alt="Telegram"></a></li>
+<li><a href="https://www.linkedin.com/in/shehan-hiththatiyage/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA3NmIyIiBkPSJNMTE2IDNIMTJhOC45MSA4LjkxIDAgMDAtOSA4Ljh2MTA0LjQyYTguOTEgOC45MSAwIDAwOSA4Ljc4aDEwNGE4LjkzIDguOTMgMCAwMDktOC44MVYxMS43N0E4LjkzIDguOTMgMCAwMDExNiAzeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMS4wNiA0OC43M2gxOC4xMVYxMDdIMjEuMDZ6bTkuMDYtMjlhMTAuNSAxMC41IDAgMTEtMTAuNSAxMC40OSAxMC41IDEwLjUgMCAwMTEwLjUtMTAuNDlNNTAuNTMgNDguNzNoMTcuMzZ2OGguMjRjMi40Mi00LjU4IDguMzItOS40MSAxNy4xMy05LjQxQzEwMy42IDQ3LjI4IDEwNyA1OS4zNSAxMDcgNzV2MzJIODguODlWNzguNjVjMC02Ljc1LS4xMi0xNS40NC05LjQxLTE1LjQ0cy0xMC44NyA3LjM2LTEwLjg3IDE1VjEwN0g1MC41M3oiLz48L3N2Zz4=" alt="LinkedIn"></a></li>
+<li><a href="https://x.com/Shehan_YT" target="_blank" rel="noopener" aria-label="X" title="X"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WDwvdGl0bGU+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE0LjIzNCAxMC4xNjIgMjIuOTc3IDBoLTIuMDcybC03LjU5MSA4LjgyNEw3LjI1MSAwSC4yNThsOS4xNjggMTMuMzQzTC4yNTggMjRIMi4zM2w4LjAxNi05LjMxOEwxNi43NDkgMjRoNi45OTN6bS0yLjgzNyAzLjI5OS0uOTI5LTEuMzI5TDMuMDc2IDEuNTZoMy4xODJsNS45NjUgOC41MzIuOTI5IDEuMzI5IDcuNzU0IDExLjA5aC0zLjE4MnoiLz48L3N2Zz4=" alt="X"></a></li>
+<li><a href="https://discord.com/users/mrbrenx." target="_blank" rel="noopener" aria-label="Discord" title="Discord"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RGlzY29yZDwvdGl0bGU+PHBhdGggZmlsbD0iIzU4NjVGMiIgZD0iTTIwLjMxNyA0LjM2OThhMTkuNzkxMyAxOS43OTEzIDAgMDAtNC44ODUxLTEuNTE1Mi4wNzQxLjA3NDEgMCAwMC0uMDc4NS4wMzcxYy0uMjExLjM3NTMtLjQ0NDcuODY0OC0uNjA4MyAxLjI0OTUtMS44NDQ3LS4yNzYyLTMuNjgtLjI3NjItNS40ODY4IDAtLjE2MzYtLjM5MzMtLjQwNTgtLjg3NDItLjYxNzctMS4yNDk1YS4wNzcuMDc3IDAgMDAtLjA3ODUtLjAzNyAxOS43MzYzIDE5LjczNjMgMCAwMC00Ljg4NTIgMS41MTUuMDY5OS4wNjk5IDAgMDAtLjAzMjEuMDI3N0MuNTMzNCA5LjA0NTgtLjMxOSAxMy41Nzk5LjA5OTIgMTguMDU3OGEuMDgyNC4wODI0IDAgMDAuMDMxMi4wNTYxYzIuMDUyOCAxLjUwNzYgNC4wNDEzIDIuNDIyOCA1Ljk5MjkgMy4wMjk0YS4wNzc3LjA3NzcgMCAwMC4wODQyLS4wMjc2Yy40NjE2LS42MzA0Ljg3MzEtMS4yOTUyIDEuMjI2LTEuOTk0MmEuMDc2LjA3NiAwIDAwLS4wNDE2LS4xMDU3Yy0uNjUyOC0uMjQ3Ni0xLjI3NDMtLjU0OTUtMS44NzIyLS44OTIzYS4wNzcuMDc3IDAgMDEtLjAwNzYtLjEyNzdjLjEyNTgtLjA5NDMuMjUxNy0uMTkyMy4zNzE4LS4yOTE0YS4wNzQzLjA3NDMgMCAwMS4wNzc2LS4wMTA1YzMuOTI3OCAxLjc5MzMgOC4xOCAxLjc5MzMgMTIuMDYxNCAwYS4wNzM5LjA3MzkgMCAwMS4wNzg1LjAwOTVjLjEyMDIuMDk5LjI0Ni4xOTgxLjM3MjguMjkyNGEuMDc3LjA3NyAwIDAxLS4wMDY2LjEyNzYgMTIuMjk4NiAxMi4yOTg2IDAgMDEtMS44NzMuODkxNC4wNzY2LjA3NjYgMCAwMC0uMDQwNy4xMDY3Yy4zNjA0LjY5OC43NzE5IDEuMzYyOCAxLjIyNSAxLjk5MzJhLjA3Ni4wNzYgMCAwMC4wODQyLjAyODZjMS45NjEtLjYwNjcgMy45NDk1LTEuNTIxOSA2LjAwMjMtMy4wMjk0YS4wNzcuMDc3IDAgMDAuMDMxMy0uMDU1MmMuNTAwNC01LjE3Ny0uODM4Mi05LjY3MzktMy41NDg1LTEzLjY2MDRhLjA2MS4wNjEgMCAwMC0uMDMxMi0uMDI4NnpNOC4wMiAxNS4zMzEyYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU1LTIuNDE4OSAyLjE1Ny0yLjQxODkgMS4yMTA4IDAgMi4xNzU3IDEuMDk1MiAyLjE1NjggMi40MTkgMCAxLjMzMzItLjk1NTUgMi40MTg5LTIuMTU2OSAyLjQxODl6bTcuOTc0OCAwYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU0LTIuNDE4OSAyLjE1NjktMi40MTg5IDEuMjEwOCAwIDIuMTc1NyAxLjA5NTIgMi4xNTY4IDIuNDE5IDAgMS4zMzMyLS45NDYgMi40MTg5LTIuMTU2OCAyLjQxODlaIi8+PC9zdmc+" alt="Discord"></a></li>
+<li><a href="#contacts" aria-label="Email" title="Email"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R21haWw8L3RpdGxlPjxwYXRoIGZpbGw9IiNFQTQzMzUiIGQ9Ik0yNCA1LjQ1N3YxMy45MDljMCAuOTA0LS43MzIgMS42MzYtMS42MzYgMS42MzZoLTMuODE5VjExLjczTDEyIDE2LjY0bC02LjU0NS00LjkxdjkuMjczSDEuNjM2QTEuNjM2IDEuNjM2IDAgMCAxIDAgMTkuMzY2VjUuNDU3YzAtMi4wMjMgMi4zMDktMy4xNzggMy45MjctMS45NjRMNS40NTUgNC42NCAxMiA5LjU0OGw2LjU0NS00LjkxIDEuNTI4LTEuMTQ1QzIxLjY5IDIuMjggMjQgMy40MzQgMjQgNS40NTd6Ii8+PC9zdmc+" alt="Email"></a></li>
+</ul>
                 </div>
                 <!-- end -->
             </div>
@@ -174,25 +241,16 @@
                                     <div class="col-lg-6 col-xl-6 col-md-6 col-sm-6 col-12">
                                         <div class="social-share-inner-left">
                                             <span class="title">find with me</span>
-                                            <ul class="social-share d-flex liststyle">
-                                                <li class="facebook"><a href="https://www.facebook.com/ShehanHiththatiyage/"><i data-feather="facebook"></i></a>
-                                                </li>
-                                                <li class="instagram"><a href="https://www.instagram.com/_she.han_/"><i data-feather="instagram"></i></a>
-                                                </li>
-                                                <li class="linkedin"><a href="https://www.linkedin.com/in/shehan-hiththatiyage/"><i data-feather="linkedin"></i></a>
-                                                </li>
-                                            </ul>
+                                            <ul class="contact-links liststyle">
+<li><a href="https://t.me/shehan_lk" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VGVsZWdyYW08L3RpdGxlPjxwYXRoIGZpbGw9IiMyNkE1RTQiIGQ9Ik0xMS45NDQgMEExMiAxMiAwIDAgMCAwIDEyYTEyIDEyIDAgMCAwIDEyIDEyIDEyIDEyIDAgMCAwIDEyLTEyQTEyIDEyIDAgMCAwIDEyIDBhMTIgMTIgMCAwIDAtLjA1NiAwem00Ljk2MiA3LjIyNGMuMS0uMDAyLjMyMS4wMjMuNDY1LjE0YS41MDYuNTA2IDAgMCAxIC4xNzEuMzI1Yy4wMTYuMDkzLjAzNi4zMDYuMDIuNDcyLS4xOCAxLjg5OC0uOTYyIDYuNTAyLTEuMzYgOC42MjctLjE2OC45LS40OTkgMS4yMDEtLjgyIDEuMjMtLjY5Ni4wNjUtMS4yMjUtLjQ2LTEuOS0uOTAyLTEuMDU2LS42OTMtMS42NTMtMS4xMjQtMi42NzgtMS44LTEuMTg1LS43OC0uNDE3LTEuMjEuMjU4LTEuOTEuMTc3LS4xODQgMy4yNDctMi45NzcgMy4zMDctMy4yMy4wMDctLjAzMi4wMTQtLjE1LS4wNTYtLjIxMnMtLjE3NC0uMDQxLS4yNDktLjAyNGMtLjEwNi4wMjQtMS43OTMgMS4xNC01LjA2MSAzLjM0NS0uNDguMzMtLjkxMy40OS0xLjMwMi40OC0uNDI4LS4wMDgtMS4yNTItLjI0MS0xLjg2NS0uNDQtLjc1Mi0uMjQ1LTEuMzQ5LS4zNzQtMS4yOTctLjc4OS4wMjctLjIxNi4zMjUtLjQzNy44OTMtLjY2MyAzLjQ5OC0xLjUyNCA1LjgzLTIuNTI5IDYuOTk4LTMuMDE0IDMuMzMyLTEuMzg2IDQuMDI1LTEuNjI3IDQuNDc2LTEuNjM1eiIvPjwvc3ZnPg==" alt="Telegram"></a></li>
+<li><a href="https://www.linkedin.com/in/shehan-hiththatiyage/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA3NmIyIiBkPSJNMTE2IDNIMTJhOC45MSA4LjkxIDAgMDAtOSA4Ljh2MTA0LjQyYTguOTEgOC45MSAwIDAwOSA4Ljc4aDEwNGE4LjkzIDguOTMgMCAwMDktOC44MVYxMS43N0E4LjkzIDguOTMgMCAwMDExNiAzeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMS4wNiA0OC43M2gxOC4xMVYxMDdIMjEuMDZ6bTkuMDYtMjlhMTAuNSAxMC41IDAgMTEtMTAuNSAxMC40OSAxMC41IDEwLjUgMCAwMTEwLjUtMTAuNDlNNTAuNTMgNDguNzNoMTcuMzZ2OGguMjRjMi40Mi00LjU4IDguMzItOS40MSAxNy4xMy05LjQxQzEwMy42IDQ3LjI4IDEwNyA1OS4zNSAxMDcgNzV2MzJIODguODlWNzguNjVjMC02Ljc1LS4xMi0xNS40NC05LjQxLTE1LjQ0cy0xMC44NyA3LjM2LTEwLjg3IDE1VjEwN0g1MC41M3oiLz48L3N2Zz4=" alt="LinkedIn"></a></li>
+<li><a href="https://x.com/Shehan_YT" target="_blank" rel="noopener" aria-label="X" title="X"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WDwvdGl0bGU+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE0LjIzNCAxMC4xNjIgMjIuOTc3IDBoLTIuMDcybC03LjU5MSA4LjgyNEw3LjI1MSAwSC4yNThsOS4xNjggMTMuMzQzTC4yNTggMjRIMi4zM2w4LjAxNi05LjMxOEwxNi43NDkgMjRoNi45OTN6bS0yLjgzNyAzLjI5OS0uOTI5LTEuMzI5TDMuMDc2IDEuNTZoMy4xODJsNS45NjUgOC41MzIuOTI5IDEuMzI5IDcuNzU0IDExLjA5aC0zLjE4MnoiLz48L3N2Zz4=" alt="X"></a></li>
+<li><a href="https://discord.com/users/mrbrenx." target="_blank" rel="noopener" aria-label="Discord" title="Discord"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RGlzY29yZDwvdGl0bGU+PHBhdGggZmlsbD0iIzU4NjVGMiIgZD0iTTIwLjMxNyA0LjM2OThhMTkuNzkxMyAxOS43OTEzIDAgMDAtNC44ODUxLTEuNTE1Mi4wNzQxLjA3NDEgMCAwMC0uMDc4NS4wMzcxYy0uMjExLjM3NTMtLjQ0NDcuODY0OC0uNjA4MyAxLjI0OTUtMS44NDQ3LS4yNzYyLTMuNjgtLjI3NjItNS40ODY4IDAtLjE2MzYtLjM5MzMtLjQwNTgtLjg3NDItLjYxNzctMS4yNDk1YS4wNzcuMDc3IDAgMDAtLjA3ODUtLjAzNyAxOS43MzYzIDE5LjczNjMgMCAwMC00Ljg4NTIgMS41MTUuMDY5OS4wNjk5IDAgMDAtLjAzMjEuMDI3N0MuNTMzNCA5LjA0NTgtLjMxOSAxMy41Nzk5LjA5OTIgMTguMDU3OGEuMDgyNC4wODI0IDAgMDAuMDMxMi4wNTYxYzIuMDUyOCAxLjUwNzYgNC4wNDEzIDIuNDIyOCA1Ljk5MjkgMy4wMjk0YS4wNzc3LjA3NzcgMCAwMC4wODQyLS4wMjc2Yy40NjE2LS42MzA0Ljg3MzEtMS4yOTUyIDEuMjI2LTEuOTk0MmEuMDc2LjA3NiAwIDAwLS4wNDE2LS4xMDU3Yy0uNjUyOC0uMjQ3Ni0xLjI3NDMtLjU0OTUtMS44NzIyLS44OTIzYS4wNzcuMDc3IDAgMDEtLjAwNzYtLjEyNzdjLjEyNTgtLjA5NDMuMjUxNy0uMTkyMy4zNzE4LS4yOTE0YS4wNzQzLjA3NDMgMCAwMS4wNzc2LS4wMTA1YzMuOTI3OCAxLjc5MzMgOC4xOCAxLjc5MzMgMTIuMDYxNCAwYS4wNzM5LjA3MzkgMCAwMS4wNzg1LjAwOTVjLjEyMDIuMDk5LjI0Ni4xOTgxLjM3MjguMjkyNGEuMDc3LjA3NyAwIDAxLS4wMDY2LjEyNzYgMTIuMjk4NiAxMi4yOTg2IDAgMDEtMS44NzMuODkxNC4wNzY2LjA3NjYgMCAwMC0uMDQwNy4xMDY3Yy4zNjA0LjY5OC43NzE5IDEuMzYyOCAxLjIyNSAxLjk5MzJhLjA3Ni4wNzYgMCAwMC4wODQyLjAyODZjMS45NjEtLjYwNjcgMy45NDk1LTEuNTIxOSA2LjAwMjMtMy4wMjk0YS4wNzcuMDc3IDAgMDAuMDMxMy0uMDU1MmMuNTAwNC01LjE3Ny0uODM4Mi05LjY3MzktMy41NDg1LTEzLjY2MDRhLjA2MS4wNjEgMCAwMC0uMDMxMi0uMDI4NnpNOC4wMiAxNS4zMzEyYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU1LTIuNDE4OSAyLjE1Ny0yLjQxODkgMS4yMTA4IDAgMi4xNzU3IDEuMDk1MiAyLjE1NjggMi40MTkgMCAxLjMzMzItLjk1NTUgMi40MTg5LTIuMTU2OSAyLjQxODl6bTcuOTc0OCAwYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU0LTIuNDE4OSAyLjE1NjktMi40MTg5IDEuMjEwOCAwIDIuMTc1NyAxLjA5NTIgMi4xNTY4IDIuNDE5IDAgMS4zMzMyLS45NDYgMi40MTg5LTIuMTU2OCAyLjQxODlaIi8+PC9zdmc+" alt="Discord"></a></li>
+<li><a href="#contacts" aria-label="Email" title="Email"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R21haWw8L3RpdGxlPjxwYXRoIGZpbGw9IiNFQTQzMzUiIGQ9Ik0yNCA1LjQ1N3YxMy45MDljMCAuOTA0LS43MzIgMS42MzYtMS42MzYgMS42MzZoLTMuODE5VjExLjczTDEyIDE2LjY0bC02LjU0NS00LjkxdjkuMjczSDEuNjM2QTEuNjM2IDEuNjM2IDAgMCAxIDAgMTkuMzY2VjUuNDU3YzAtMi4wMjMgMi4zMDktMy4xNzggMy45MjctMS45NjRMNS40NTUgNC42NCAxMiA5LjU0OGw2LjU0NS00LjkxIDEuNTI4LTEuMTQ1QzIxLjY5IDIuMjggMjQgMy40MzQgMjQgNS40NTd6Ii8+PC9zdmc+" alt="Email"></a></li>
+</ul>
                                         </div>
                                     </div>
                                     <div class="col-lg-6 col-xl-6 col-md-6 col-sm-6 col-12 mt_mobile--30">
-                                        <div class="skill-share-inner">
-                                            <span class="title">best skill on</span>
-                                            <ul class="skill-share d-flex liststyle">
-                                                <li><img src="assets/images/icons/icons-08.png" alt="Icons Images"></li>
-                                                <li><img src="assets/images/icons/icons-16.png" alt="Icons Images"></li>
-                                                <li><img src="assets/images/icons/icons-03.png" alt="Icons Images"></li>
-                                            </ul>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -361,7 +419,7 @@
                     <div class="col-lg-12">
                         <div class="section-title text-center">
                             <span class="subtitle">Visit my portfolio and keep your feedback</span>
-                            <h2 class="title">My Portfolio</h2>
+                            <h2 class="title">My Projects</h2>
                         </div>
                     </div>
                 </div>
@@ -554,98 +612,59 @@
         </div>
         <!-- End portfolio Area -->
 
-        <!-- Start My Resume Area -->
+        <!-- Start My Journey Area -->
         <div class="rn-section-gap section-separator" id="resume">
             <div class="container">
-                <div class="section-title text-left">
-                    <span class="subtitle">Education &amp; Skills</span>
-                    <h2 class="title">My Resume</h2>
+                <div class="section-title text-center">
+                    <span class="subtitle">Education</span>
+                    <h2 class="title">My Journey</h2>
                 </div>
-                <div class="row">
-                    <div class="col-lg-4 mt--30">
-                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
-                            <h4 class="title">Education</h4>
-                            <p>University of Kelaniya</p>
-                            <ul class="liststyle p-0" style="list-style:none">
-                                    <li class="mb-3">• Computing and Technology undergraduate</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mt--30">
-                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
-                            <h4 class="title">Projects</h4>
-                            <p>Selected work</p>
-                            <ul class="liststyle p-0" style="list-style:none">
-                                    <li class="mb-3">• EasyBux website portal: UI/UX design in Figma, built with Bootstrap 5, jQuery and JavaScript</li>
-                                    <li class="mb-3">• <a href="https://github.com/shehan-hiththatiyage/UniWallet" target="_blank">UniWallet (GitHub)</a></li>
-                                    <li class="mb-3">• Personal portfolio website</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mt--30">
-                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
-                            <h4 class="title">Skills</h4>
-                            <p>Languages and tools</p>
-                            <ul class="liststyle p-0" style="list-style:none">
-                                    <li class="mb-3">• Python, C, C#, Go, PHP, Dart</li>
-                                    <li class="mb-3">• JavaScript, TypeScript, Node.js, Express</li>
-                                    <li class="mb-3">• React, Next.js, Vue, Svelte, Tailwind, Bootstrap</li>
-                                    <li class="mb-3">• Flutter</li>
-                                    <li class="mb-3">• MongoDB, MySQL, PostgreSQL, Redis</li>
-                                    <li class="mb-3">• Figma</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                <ol class="edu-line">
+                    <li>
+                        <span class="edu-year">2025 - Present</span>
+                        <h5>Bachelor of Information and Communication Technology Honours</h5>
+                        <p>University of Kelaniya</p>
+                    </li>
+                    <li>
+                        <span class="edu-year">2021 - 2025</span>
+                        <h5>BSc (Hons) Cyber Security and Digital Forensics</h5>
+                        <p>Kingston University</p>
+                        
+                    </li>
+                    <li>
+                        <span class="edu-year">2020 - 2024</span>
+                        <h5>FullStack Developer</h5>
+                        <p>University of Moratuwa</p>
+                        
+                    </li>
+                    <!-- <li>
+                        <span class="edu-year">[Start year] - [End year]</span>
+                        <h4>School</h4>
+                        <h6>[School name]</h6>
+                        <h6>[School name]</h6>
+                        <p>Stream and results: [details]</p>
+                        <p>G.C.E. Ordinary Level: [results]</p>
+                    </li> -->
+                    
+                    
+                </ol>
             </div>
         </div>
-        <!-- End My Resume Area -->
+        <!-- End My Journey Area -->
 
-        <!-- Start Pricing Area -->
-        <div class="rn-section-gap section-separator" id="pricing">
-            <div class="container">
-                <div class="section-title text-left">
-                    <span class="subtitle">Services</span>
-                    <h2 class="title">Pricing</h2>
-                </div>
-                <div class="row">
-                    <div class="col-lg-4 mt--30">
-                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
-                            <h4 class="title">UI/UX Design</h4>
-                            <p>Price on request</p>
-                            <ul class="liststyle p-0" style="list-style:none">
-                                    <li class="mb-3">• Screen designs in Figma</li>
-                                    <li class="mb-3">• Website and app layouts</li>
-                            </ul>
-                            <a class="rn-btn" href="#contacts"><span>Get a Quote</span></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mt--30">
-                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
-                            <h4 class="title">Landing Page</h4>
-                            <p>Price on request</p>
-                            <ul class="liststyle p-0" style="list-style:none">
-                                    <li class="mb-3">• One responsive page</li>
-                                    <li class="mb-3">• Contact section</li>
-                            </ul>
-                            <a class="rn-btn" href="#contacts"><span>Get a Quote</span></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mt--30">
-                        <div class="h-100 p-5" style="border:1px solid rgba(128,128,128,.25);border-radius:10px">
-                            <h4 class="title">Full Website</h4>
-                            <p>Price on request</p>
-                            <ul class="liststyle p-0" style="list-style:none">
-                                    <li class="mb-3">• Multiple responsive pages</li>
-                                    <li class="mb-3">• Front-end and back-end development</li>
-                            </ul>
-                            <a class="rn-btn" href="#contacts"><span>Get a Quote</span></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Pricing Area -->
+        <!-- Start Event Gallery Area -->
+<div class="rn-section-gap section-separator" id="gallery">
+  <div class="container">
+    <div class="section-title text-center"><span class="subtitle">Moments</span><h2 class="title">Events Gallery</h2></div>
+    <div class="ev-wrap">
+      <button type="button" class="ev-arrow prev" aria-label="Previous">&larr;</button>
+      <div class="ev-track" id="ev-track"></div>
+      <button type="button" class="ev-arrow next" aria-label="Next">&rarr;</button>
+    </div>
+    <div class="ev-dots" id="ev-dots"></div>
+  </div>
+</div>
+<!-- End Event Gallery Area -->
 
         <!-- Start Contact section -->
         <div class="rn-contact-area rn-section-gap section-separator" id="contacts">
@@ -654,7 +673,7 @@
                     <div class="col-lg-12">
                         <div class="section-title text-center">
                             <span class="subtitle">Contact</span>
-                            <h2 class="title">Contact With Me</h2>
+                            <h2 class="title">Contact Me</h2>
                         </div>
                     </div>
                 </div>
@@ -669,19 +688,21 @@
                                 <span>Full Stack Developer</span>
                             </div>
                             <div class="description">
-                                <p>I am available for freelance work. Connect with me via and call in to my account.
+                                <p>I am available for freelance work. Call, email or send me a message.
                                 </p>
                                 <span class="phone">Phone: <a href="tel:+94743382541">+94743382541</a></span>
                                 <span class="mail">Email: <a href="shehanops@gmail.com">shehanops@gmail.com</a></span>
                             </div>
                             <div class="social-area">
-                                <div class="name">FIND WITH ME</div>
-                                <div class="social-icone">
-                                    <a href="https://www.facebook.com/ShehanHiththatiyage/"><i data-feather="facebook"></i></a>
-                                    <a href="https://www.linkedin.com/in/shehan-hiththatiyage/"><i data-feather="linkedin"></i></a>
-                                    <a href="https://www.instagram.com/_she.han_/"><i data-feather="instagram"></i></a>
-                                </div>
-                            </div>
+<div class="name">FIND WITH ME</div>
+<ul class="contact-links liststyle">
+<li><a href="https://t.me/shehan_lk" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VGVsZWdyYW08L3RpdGxlPjxwYXRoIGZpbGw9IiMyNkE1RTQiIGQ9Ik0xMS45NDQgMEExMiAxMiAwIDAgMCAwIDEyYTEyIDEyIDAgMCAwIDEyIDEyIDEyIDEyIDAgMCAwIDEyLTEyQTEyIDEyIDAgMCAwIDEyIDBhMTIgMTIgMCAwIDAtLjA1NiAwem00Ljk2MiA3LjIyNGMuMS0uMDAyLjMyMS4wMjMuNDY1LjE0YS41MDYuNTA2IDAgMCAxIC4xNzEuMzI1Yy4wMTYuMDkzLjAzNi4zMDYuMDIuNDcyLS4xOCAxLjg5OC0uOTYyIDYuNTAyLTEuMzYgOC42MjctLjE2OC45LS40OTkgMS4yMDEtLjgyIDEuMjMtLjY5Ni4wNjUtMS4yMjUtLjQ2LTEuOS0uOTAyLTEuMDU2LS42OTMtMS42NTMtMS4xMjQtMi42NzgtMS44LTEuMTg1LS43OC0uNDE3LTEuMjEuMjU4LTEuOTEuMTc3LS4xODQgMy4yNDctMi45NzcgMy4zMDctMy4yMy4wMDctLjAzMi4wMTQtLjE1LS4wNTYtLjIxMnMtLjE3NC0uMDQxLS4yNDktLjAyNGMtLjEwNi4wMjQtMS43OTMgMS4xNC01LjA2MSAzLjM0NS0uNDguMzMtLjkxMy40OS0xLjMwMi40OC0uNDI4LS4wMDgtMS4yNTItLjI0MS0xLjg2NS0uNDQtLjc1Mi0uMjQ1LTEuMzQ5LS4zNzQtMS4yOTctLjc4OS4wMjctLjIxNi4zMjUtLjQzNy44OTMtLjY2MyAzLjQ5OC0xLjUyNCA1LjgzLTIuNTI5IDYuOTk4LTMuMDE0IDMuMzMyLTEuMzg2IDQuMDI1LTEuNjI3IDQuNDc2LTEuNjM1eiIvPjwvc3ZnPg==" alt="Telegram"></a></li>
+<li><a href="https://www.linkedin.com/in/shehan-hiththatiyage/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA3NmIyIiBkPSJNMTE2IDNIMTJhOC45MSA4LjkxIDAgMDAtOSA4Ljh2MTA0LjQyYTguOTEgOC45MSAwIDAwOSA4Ljc4aDEwNGE4LjkzIDguOTMgMCAwMDktOC44MVYxMS43N0E4LjkzIDguOTMgMCAwMDExNiAzeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMS4wNiA0OC43M2gxOC4xMVYxMDdIMjEuMDZ6bTkuMDYtMjlhMTAuNSAxMC41IDAgMTEtMTAuNSAxMC40OSAxMC41IDEwLjUgMCAwMTEwLjUtMTAuNDlNNTAuNTMgNDguNzNoMTcuMzZ2OGguMjRjMi40Mi00LjU4IDguMzItOS40MSAxNy4xMy05LjQxQzEwMy42IDQ3LjI4IDEwNyA1OS4zNSAxMDcgNzV2MzJIODguODlWNzguNjVjMC02Ljc1LS4xMi0xNS40NC05LjQxLTE1LjQ0cy0xMC44NyA3LjM2LTEwLjg3IDE1VjEwN0g1MC41M3oiLz48L3N2Zz4=" alt="LinkedIn"></a></li>
+<li><a href="https://x.com/Shehan_YT" target="_blank" rel="noopener" aria-label="X" title="X"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WDwvdGl0bGU+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE0LjIzNCAxMC4xNjIgMjIuOTc3IDBoLTIuMDcybC03LjU5MSA4LjgyNEw3LjI1MSAwSC4yNThsOS4xNjggMTMuMzQzTC4yNTggMjRIMi4zM2w4LjAxNi05LjMxOEwxNi43NDkgMjRoNi45OTN6bS0yLjgzNyAzLjI5OS0uOTI5LTEuMzI5TDMuMDc2IDEuNTZoMy4xODJsNS45NjUgOC41MzIuOTI5IDEuMzI5IDcuNzU0IDExLjA5aC0zLjE4MnoiLz48L3N2Zz4=" alt="X"></a></li>
+<li><a href="https://discord.com/users/mrbrenx." target="_blank" rel="noopener" aria-label="Discord" title="Discord"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RGlzY29yZDwvdGl0bGU+PHBhdGggZmlsbD0iIzU4NjVGMiIgZD0iTTIwLjMxNyA0LjM2OThhMTkuNzkxMyAxOS43OTEzIDAgMDAtNC44ODUxLTEuNTE1Mi4wNzQxLjA3NDEgMCAwMC0uMDc4NS4wMzcxYy0uMjExLjM3NTMtLjQ0NDcuODY0OC0uNjA4MyAxLjI0OTUtMS44NDQ3LS4yNzYyLTMuNjgtLjI3NjItNS40ODY4IDAtLjE2MzYtLjM5MzMtLjQwNTgtLjg3NDItLjYxNzctMS4yNDk1YS4wNzcuMDc3IDAgMDAtLjA3ODUtLjAzNyAxOS43MzYzIDE5LjczNjMgMCAwMC00Ljg4NTIgMS41MTUuMDY5OS4wNjk5IDAgMDAtLjAzMjEuMDI3N0MuNTMzNCA5LjA0NTgtLjMxOSAxMy41Nzk5LjA5OTIgMTguMDU3OGEuMDgyNC4wODI0IDAgMDAuMDMxMi4wNTYxYzIuMDUyOCAxLjUwNzYgNC4wNDEzIDIuNDIyOCA1Ljk5MjkgMy4wMjk0YS4wNzc3LjA3NzcgMCAwMC4wODQyLS4wMjc2Yy40NjE2LS42MzA0Ljg3MzEtMS4yOTUyIDEuMjI2LTEuOTk0MmEuMDc2LjA3NiAwIDAwLS4wNDE2LS4xMDU3Yy0uNjUyOC0uMjQ3Ni0xLjI3NDMtLjU0OTUtMS44NzIyLS44OTIzYS4wNzcuMDc3IDAgMDEtLjAwNzYtLjEyNzdjLjEyNTgtLjA5NDMuMjUxNy0uMTkyMy4zNzE4LS4yOTE0YS4wNzQzLjA3NDMgMCAwMS4wNzc2LS4wMTA1YzMuOTI3OCAxLjc5MzMgOC4xOCAxLjc5MzMgMTIuMDYxNCAwYS4wNzM5LjA3MzkgMCAwMS4wNzg1LjAwOTVjLjEyMDIuMDk5LjI0Ni4xOTgxLjM3MjguMjkyNGEuMDc3LjA3NyAwIDAxLS4wMDY2LjEyNzYgMTIuMjk4NiAxMi4yOTg2IDAgMDEtMS44NzMuODkxNC4wNzY2LjA3NjYgMCAwMC0uMDQwNy4xMDY3Yy4zNjA0LjY5OC43NzE5IDEuMzYyOCAxLjIyNSAxLjk5MzJhLjA3Ni4wNzYgMCAwMC4wODQyLjAyODZjMS45NjEtLjYwNjcgMy45NDk1LTEuNTIxOSA2LjAwMjMtMy4wMjk0YS4wNzcuMDc3IDAgMDAuMDMxMy0uMDU1MmMuNTAwNC01LjE3Ny0uODM4Mi05LjY3MzktMy41NDg1LTEzLjY2MDRhLjA2MS4wNjEgMCAwMC0uMDMxMi0uMDI4NnpNOC4wMiAxNS4zMzEyYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU1LTIuNDE4OSAyLjE1Ny0yLjQxODkgMS4yMTA4IDAgMi4xNzU3IDEuMDk1MiAyLjE1NjggMi40MTkgMCAxLjMzMzItLjk1NTUgMi40MTg5LTIuMTU2OSAyLjQxODl6bTcuOTc0OCAwYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU0LTIuNDE4OSAyLjE1NjktMi40MTg5IDEuMjEwOCAwIDIuMTc1NyAxLjA5NTIgMi4xNTY4IDIuNDE5IDAgMS4zMzMyLS45NDYgMi40MTg5LTIuMTU2OCAyLjQxODlaIi8+PC9zdmc+" alt="Discord"></a></li>
+<li><a href="#contacts" aria-label="Email" title="Email"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R21haWw8L3RpdGxlPjxwYXRoIGZpbGw9IiNFQTQzMzUiIGQ9Ik0yNCA1LjQ1N3YxMy45MDljMCAuOTA0LS43MzIgMS42MzYtMS42MzYgMS42MzZoLTMuODE5VjExLjczTDEyIDE2LjY0bC02LjU0NS00LjkxdjkuMjczSDEuNjM2QTEuNjM2IDEuNjM2IDAgMCAxIDAgMTkuMzY2VjUuNDU3YzAtMi4wMjMgMi4zMDktMy4xNzggMy45MjctMS45NjRMNS40NTUgNC42NCAxMiA5LjU0OGw2LjU0NS00LjkxIDEuNTI4LTEuMTQ1QzIxLjY5IDIuMjggMjQgMy40MzQgMjQgNS40NTd6Ii8+PC9zdmc+" alt="Email"></a></li>
+</ul>
+</div>
                         </div>
                     </div>
                     <div data-aos-delay="600" class="col-lg-7 contact-input">
@@ -1261,7 +1282,7 @@
                             </a>
                         </div>
 
-                        <p class="description mt--30">© Shehan Hiththatiyage 2024. All rights reserved. <a target="_blank"></a></p>
+                        <p class="description mt--30">© Shehan Hiththatiyage 2026. All rights reserved. <a target="_blank"></a></p>
                     </div>
                 </div>
             </div>
@@ -1284,17 +1305,139 @@
 <script>
 document.getElementById('contact-form').addEventListener('submit', function (e) {
     e.preventDefault();
+    var form = this;
     var v = function (id) { return document.getElementById(id).value.trim(); };
-    if (!v('contact-name') || !v('contact-message')) {
-        var f = document.getElementById(v('contact-name') ? 'contact-message' : 'contact-name');
-        f.required = true; f.reportValidity(); return;
+    var ids = ['contact-name', 'contact-email', 'contact-message'];
+    for (var i = 0; i < ids.length; i++) {
+        var f = document.getElementById(ids[i]);
+        f.required = true;
+        if (ids[i] === 'contact-email') f.type = 'email';
+        if (!f.reportValidity()) return;
     }
-    var text = 'Name: ' + v('contact-name') + '\nPhone: ' + v('contact-phone') +
-        '\nEmail: ' + v('contact-email') + '\nSubject: ' + v('subject') +
-        '\n\n' + v('contact-message');
-    window.open('https://wa.me/94743382541?text=' + encodeURIComponent(text), '_blank');
+    var note = document.getElementById('form-note');
+    if (!note) {
+        note = document.createElement('p');
+        note.id = 'form-note';
+        note.setAttribute('role', 'status');
+        form.appendChild(note);
+    }
+    if (location.protocol === 'file:') {
+        note.textContent = 'This form only works on a web server (Live Server or your hosted site), not from a double-clicked file.';
+        return;
+    }
+    var btn = form.querySelector('button');
+    btn.disabled = true;
+    form.classList.add('is-sending');
+    note.textContent = 'Sending...';
+    fetch('https://formsubmit.co/ajax/shehanops@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+            _subject: '[Portfolio] ' + (v('subject') || 'New message'),
+            name: v('contact-name'),
+            email: v('contact-email'),
+            phone: v('contact-phone'),
+            message: v('contact-message')
+        })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+        if (String(d.success) !== 'true') throw new Error(d.message);
+        note.textContent = '✓ Thank you! Your message has been sent.';
+        form.reset();
+    }).catch(function (err) {
+        note.textContent = 'Could not send: ' + (err.message || 'network error') + ' You can also email shehanops@gmail.com.';
+    }).finally(function () {
+        btn.disabled = false;
+        form.classList.remove('is-sending');
+    });
 });
 </script>
+<script>
+(function () {
+    var items = document.querySelectorAll('#contacts .section-title, #contacts .contact-about-area, #contacts .contact-form-style-1');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); }
+        });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+})();
+</script>
+<script>
+// ===== MY EVENTS: put photos in assets/images/events/ =====
+var events = [
+    // [photo file, date, location, title]
+    ['event1.jpg', 'March, 2026', 'University of Kelaniya', 'UI/UX Workshop'],
+    ['event4.jpg', 'June, 2026', 'University Of Kelaniya', 'DEVELOPER SUMMIT ’26'],
+    ['event2.jpg', 'March, 2026', 'University Of Kelaniya', 'UI/UX Workshop'],
+    ['event3.jpg', 'August, 2026', 'University Of Kelaniya', '𝐍𝐄𝐗𝐓𝐆𝐄𝐍 𝐑𝐞𝐬𝐞𝐚𝐫𝐜𝐡'],
+    
+];
+(function () {
+    var track = document.getElementById('ev-track');
+    var dots = document.getElementById('ev-dots');
+    var blank = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="#2c3035"/><text x="300" y="208" fill="#878e99" font-family="sans-serif" font-size="28" text-anchor="middle">Your photo here</text></svg>');
+    events.forEach(function (e, i) {
+        track.insertAdjacentHTML('beforeend', '<figure class="ev-card"><img src="assets/images/events/' + e[0] + '" alt="' + e[3] + '"><div class="ev-meta"><span>' + e[1] + '</span><span>' + e[2] + '</span></div><h4>' + e[3] + '</h4></figure>');
+        var img = track.lastElementChild.querySelector('img');
+        img.onerror = function () { this.onerror = null; this.src = blank; };
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Show event ' + (i + 1));
+        d.onclick = function () { track.scrollTo({ left: i * step() }); };
+        dots.appendChild(d);
+    });
+    function step() { return track.firstElementChild.offsetWidth + 30; }
+    function mark() {
+        var n = Math.round(track.scrollLeft / step());
+        if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 5) n = events.length - 1;
+        Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === n ? 'on' : ''; });
+    }
+    document.querySelector('.ev-arrow.prev').onclick = function () { track.scrollBy({ left: -step() }); };
+    document.querySelector('.ev-arrow.next').onclick = function () { track.scrollBy({ left: step() }); };
+    track.addEventListener('scroll', mark);
+    mark();
+})();
+</script>
+<!-- Start code cursor animation -->
+<style>
+.code-bit{position:fixed;z-index:99999;pointer-events:none;font:700 15px/1 Consolas,monospace;white-space:nowrap}
+</style>
+<script>
+(function () {
+    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var symbols = ['<\/>', '{ }', ';', '( )', '=>', '[ ]', '#'];
+    var colors = ['#ff014f', '#ff5c3d', '#4cc9f0', '#c4cfde'];
+    var lastX = 0, lastY = 0, n = 0;
+    function drop(x, y, dx, dy, life) {
+        var el = document.createElement('span');
+        el.className = 'code-bit';
+        el.setAttribute('aria-hidden', 'true');
+        el.textContent = symbols[n % symbols.length];
+        el.style.color = colors[n++ % colors.length];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        document.body.appendChild(el);
+        el.animate([
+            { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+            { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) rotate(' + (Math.random() * 120 - 60) + 'deg) scale(.5)', opacity: 0 }
+        ], { duration: life, easing: 'ease-out' }).onfinish = function () { el.remove(); };
+    }
+    document.addEventListener('mousemove', function (e) {
+        if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 38) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        drop(e.clientX, e.clientY + 18, Math.random() * 40 - 20, 50, 800);
+    });
+    document.addEventListener('click', function (e) {
+        for (var i = 0; i < 8; i++) {
+            var a = i * Math.PI / 4;
+            drop(e.clientX, e.clientY, Math.cos(a) * 70, Math.sin(a) * 70, 700);
+        }
+    });
+})();
+</script>
+<!-- End code cursor animation -->
 </body>
 
 </html>
