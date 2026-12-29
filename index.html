@@ -143,6 +143,90 @@
 .exp-card:hover .exp-head img{transform:scale(1.2) rotate(-8deg)}
 @media(prefers-reduced-motion:reduce){.exp-card,.exp-card *,.exp-card::before,.exp-card::after{transition:none!important}}
 </style>
+
+<!-- like Count -->
+ <script>
+(function () {
+    var STORAGE_PREFIX = 'portfolio_likes_v1_';
+
+    function getBaseCount(key) {
+        var el = document.querySelector('[data-like-count="' + key + '"]');
+        var num = el ? parseInt(el.textContent.trim(), 10) : 0;
+        return isNaN(num) ? 0 : num;
+    }
+
+    function getState(key) {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_PREFIX + key)) || { liked: false, extra: 0 };
+        } catch (e) {
+            return { liked: false, extra: 0 };
+        }
+    }
+
+    function saveState(key, state) {
+        try {
+            localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(state));
+        } catch (e) {}
+    }
+
+    function render(key) {
+        var base = getBaseCount(key);
+        var state = getState(key);
+        var total = base + (state.extra || 0);
+
+        document.querySelectorAll('[data-like-count="' + key + '"]').forEach(function (el) {
+            el.textContent = total;
+        });
+
+        document.querySelectorAll('.js-like-btn[data-project-key="' + key + '"]').forEach(function (btn) {
+            var label = btn.querySelector('span');
+            if (state.liked) {
+                btn.classList.add('is-liked');
+                if (label) label.textContent = 'LIKED (' + total + ')';
+            } else {
+                btn.classList.remove('is-liked');
+                if (label) label.textContent = 'LIKE THIS';
+            }
+        });
+    }
+
+    // Page load වෙද්දී saved likes පෙන්වන්න
+    var keys = new Set();
+    document.querySelectorAll('[data-like-count]').forEach(function (el) {
+        keys.add(el.getAttribute('data-like-count'));
+    });
+    keys.forEach(render);
+
+    // Click කරද්දී like add / toggle කරන්න
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.js-like-btn');
+        if (!btn) return;
+        e.preventDefault();
+
+        var key = btn.getAttribute('data-project-key');
+        if (!key) return;
+
+        var state = getState(key);
+        if (state.liked) {
+            state.liked = false;
+            state.extra = Math.max(0, (state.extra || 0) - 1);
+        } else {
+            state.liked = true;
+            state.extra = (state.extra || 0) + 1;
+        }
+        saveState(key, state);
+        render(key);
+    });
+})();
+</script>
+<style>
+.js-like-btn.is-liked {
+    border-color: #ff014f;
+    color: #ff014f;
+}
+</style>
+
+
 </head>
 
 <body class="template-color-1 spybody" data-spy="scroll" data-target=".navbar-example2" data-offset="70">
@@ -447,6 +531,7 @@
             </div>
         </div>
         <!-- End Experience Area -->
+<!-- ============================================================================================================================================================================================================================================== -->
 
         <!-- Start Portfolio Area -->
         <div class="rn-portfolio-area rn-section-gap section-separator" id="portfolio">
@@ -470,47 +555,54 @@
                                         <img src="assets/images/portfolio/portfolio-01.jpg"  style="height:156px;" alt="Personal Portfolio Images">
                                     </a>
                                 </div>
+                                <!-- -------------------------------------------------- -->
+                                
                                 <div class="content">
                                     <div class="category-info">
                                         <div class="category-list">
                                             <a href="javascript:void(0)">UI UX Design of Website</a>
                                         </div>
                                         <div class="meta">
-                                            <span><a href="javascript:void(0)"><i class="feather-heart"></i></a>
-                                                10</span>
+                                            <span>
+                                                <a href="javascript:void(0)"><i class="feather-heart"></i></a>
+                                                <span data-like-count="1st">10</span>
+                                            </span>
                                         </div>
                                     </div>
                                     <h4 class="title"><a href="javascript:void(0)">I Designed UI and UX Design of EasyBux Website portal <i class="feather-arrow-up-right"></i></a></h4>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Single Portfolio -->
+                     <!-- Start Single Portfolio -->
+                    <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
+                        <div class="rn-portfolio" data-toggle="modal" data-target="#ee">
+                            <div class="inner">
+                                <div class="thumbnail" style="overflow: auto; height: 200px;">
+                                    <a href="javascript:void(0)">
+                                        <img src="assets/images/portfolio/loginfagess.png"  style="height:156px;" alt="Personal Portfolio Images">
+                                    </a>
+                                </div>
+                                <div class="content">
+                                    <div class="category-info">
+                                        <div class="category-list">
+                                            <a href="javascript:void(0)">UI UX Design of Website</a>
+                                        </div>
+                                        <div class="meta">
+                                            <span>
+                                                <a href="javascript:void(0)"><i class="feather-heart"></i></a>
+                                                <span data-like-count="2nd">10</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <h4 class="title"><a href="javascript:void(0)">Responsive Fashion Store Login Page  <i class="feather-arrow-up-right"></i></a></h4>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- End Single Portfolio -->
-                                        <!-- Start Single Portfolio -->
-                                       <div data-aos="fade-up" data-aos-delay="100" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
-                                            <div class="rn-portfolio" data-toggle="modal" data-target="#ee">
-                                                <div class="inner">
-                                                    <div class="thumbnail" style="overflow: auto; height: 200px;">
-                                                        <a href="javascript:void(0)">
-                                                            <img src="assets/images/portfolio/project-2.jpg"  style="height:156px;" alt="Personal Portfolio Images">
-                                                        </a>
-                                                    </div>
-                                                    <div class="content">
-                                                        <div class="category-info">
-                                                            <div class="category-list">
-                                                                <a href="javascript:void(0)">UI UX Design of Website</a>
-                                                            </div>
-                                                            <div class="meta">
-                                                                <span><a href="javascript:void(0)"><i class="feather-heart"></i></a>
-                                                                    5</span>
-                                                            </div>
-                                                        </div>
-                                                        <h4 class="title"><a href="javascript:void(0)">Design of Loan Landing Page <i class="feather-arrow-up-right"></i></a></h4>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Single Portfolio -->
 
                     <!-- Start Single Portfolio -->
                     <div data-aos="fade-up" data-aos-delay="300" data-aos-once="true" class="col-lg-6 col-xl-4 col-md-6 col-12 mt--50 mt_md--30 mt_sm--30">
@@ -527,8 +619,10 @@
                                             <a href="javascript:void(0)">Portfolio Website</a>
                                         </div>
                                         <div class="meta">
-                                            <span><a href="javascript:void(0)"><i class="feather-heart"></i></a>
-                                                8</span>
+                                            <span>
+                                                <a href="javascript:void(0)"><i class="feather-heart"></i></a>
+                                                <span data-like-count="3rd">10</span>
+                                            </span>
                                         </div>
                                     </div>
                                     <h4 class="title"><a href="javascript:void(0)">Design of Portfolio Website <i class="feather-arrow-up-right"></i></a></h4>
@@ -553,8 +647,10 @@
                                             <a href="javascript:void(0)">Landing Page</a>
                                         </div>
                                         <div class="meta">
-                                            <span><a href="javascript:void(0)"><i class="feather-heart"></i></a>
-                                                9</span>
+                                            <span>
+                                                <a href="javascript:void(0)"><i class="feather-heart"></i></a>
+                                                <span data-like-count="4th">10</span>
+                                            </span>
                                         </div>
                                     </div>
                                     <h4 class="title"><a href="javascript:void(0)">IT Company Portfolio
@@ -580,8 +676,10 @@
                                             <a href="javascript:void(0)">Figma</a>
                                         </div>
                                         <div class="meta">
-                                            <span><a href="javascript:void(0)"><i class="feather-heart"></i></a>
-                                                360</span>
+                                            <span>
+                                                <a href="javascript:void(0)"><i class="feather-heart"></i></a>
+                                                <span data-like-count="5th">10</span>
+                                            </span>
                                         </div>
                                     </div>
                                     <h4 class="title"><a href="javascript:void(0)">Mobile app landing design &
@@ -607,8 +705,10 @@
                                             <a href="javascript:void(0)">Web Design</a>
                                         </div>
                                         <div class="meta">
-                                            <span><a href="javascript:void(0)"><i class="feather-heart"></i></a>
-                                                280</span>
+                                            <span>
+                                                <a href="javascript:void(0)"><i class="feather-heart"></i></a>
+                                                <span data-like-count="6th">10</span>
+                                            </span>
                                         </div>
                                     </div>
                                     <h4 class="title"><a href="javascript:void(0)">Design for technology & services<i class="feather-arrow-up-right"></i></a></h4>
@@ -633,8 +733,10 @@
                                             <a href="javascript:void(0)">Web Design</a>
                                         </div>
                                         <div class="meta">
-                                            <span><a href="javascript:void(0)"><i class="feather-heart"></i></a>
-                                                690</span>
+                                            <span>
+                                                <a href="javascript:void(0)"><i class="feather-heart"></i></a>
+                                                <span data-like-count="7th">10</span>
+                                            </span>
                                         </div>
                                     </div>
                                     <h4 class="title"><a href="javascript:void(0)">App for technology & services<i class="feather-arrow-up-right"></i></a></h4>
@@ -824,16 +926,19 @@
                                 <span>Featured - Design</span> UI UX Design and development.
                             </h3>
                             <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            
+                            <!-- POPUp Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="1st">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <a href="#" target="_blank" class="rn-btn">
+                                <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
                                 </a>
                             </div>
+                            
 
                         </div>
                         <!-- End of .text-content -->
@@ -861,7 +966,7 @@
                     <div class="col-lg-6">
                         <div class="portfolio-popup-thumbnail">
                             <div class="image">
-                                <img class="w-100" src="assets/images/portfolio/project-2.jpg" alt="slide">
+                                <img class="w-100" src="assets/images/portfolio/loginfagess.png" alt="slide">
                             </div>
                         </div>
                     </div>
@@ -869,15 +974,17 @@
                     <div class="col-lg-6">
                         <div class="text-content">
                             <h3>
-                                <span>Featured - Design</span> UI UX Design and development.
+                                <span>Featured - Design</span> Responsive Fashion Store Login Page .
                             </h3>
-                            <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            <p class="mb--30">A clean, responsive fashion store login page UI built with HTML and CSS</p>
+                            
+                            <!-- POPup Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="2nd">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <a href="#" class="rn-btn">
+                                <a href="https://github.com/shehan-hiththatiyage/fs-login-page" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
                                 </a>
@@ -920,16 +1027,18 @@
                             <h3>
                                 <span>Portfolio - Design</span> UI UX Design and development.
                             </h3>
-                            <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            <p class="mb--30">A clean, responsive fashion store login page UI built with HTML and CSS</p>
+                            
+                            <!-- POPUp Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="3rd">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <!-- 03 <a href="#" class="rn-btn">
+                                <a href="https://shehanhiththatiyage.netlify.app/" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
-                                </a>-->
+                                </a>
                             </div>
 
                         </div>
@@ -969,15 +1078,17 @@
                                 <span>APP Market - Design</span> UI UX Design and development.
                             </h3>
                             <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            
+                            <!-- POPUp Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="4th">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <!-- 04 <a href="#" class="rn-btn">
+                                <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
-                                </a>-->
+                                </a>
                             </div>
 
                         </div>
@@ -1016,15 +1127,17 @@
                                 <span>APP - Design</span> UI UX Design and development.
                             </h3>
                             <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            
+                            <!-- POPUp Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="5th">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <!-- 05 <a href="#" class="rn-btn">
+                                <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
-                                </a> -->
+                                </a>
                             </div>
 
                         </div>
@@ -1063,15 +1176,17 @@
                                 <span>Travek - Design</span> UI UX Design and development.
                             </h3>
                             <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            
+                            <!-- POPUp Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="6th">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <!-- 06 <a href="#" class="rn-btn">
+                                <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
-                                </a> -->
+                                </a>
                             </div>
 
                         </div>
@@ -1114,15 +1229,17 @@
                                 <span>Dashboard - Design</span> UI UX Design and development.
                             </h3>
                             <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            
+                            <!-- POPUp Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="7th">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <!-- 07 <a href="#" class="rn-btn">
+                                <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
-                                </a> -->
+                                </a>
                             </div>
 
                         </div>
@@ -1161,15 +1278,17 @@
                                 <span>Featured - Design</span> UI UX Design and development.
                             </h3>
                             <p class="mb--30">Designed website portal of Easybux using figma and for development used bootstrap 5 , JQuery and javascript</p>
+                            
+                            <!-- POPUp Window -->
                             <div class="button-group mt--20">
-                                <a href="#" class="rn-btn thumbs-icon">
+                                <a href="javascript:void(0)" class="rn-btn thumbs-icon js-like-btn" data-project-key="8th">
                                     <span>LIKE THIS</span>
                                     <i data-feather="thumbs-up"></i>
                                 </a>
-                                <!-- 08 <a href="#" class="rn-btn">
+                                <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener noreferrer" class="rn-btn">
                                     <span>VIEW PROJECT</span>
                                     <i data-feather="chevron-right"></i>
-                                </a>-->
+                                </a>
                             </div>
 
                         </div>
